@@ -1,3 +1,2 @@
 ../Core/Src/threads.c:25:6:UsbRxThread	1048	static
-../Core/Src/threads.c:54:6:UsbTxThread	8	static
-../Core/Src/threads.c:66:9:CDC_Receive_FS	32	static,ignoring_inline_asm
+../Core/Src/threads.c:64:6:UsbTxThread	1040	static

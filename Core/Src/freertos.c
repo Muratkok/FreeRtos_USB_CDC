@@ -47,9 +47,6 @@
 
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN Variables */
-
-/* USER CODE END Variables */
-/* Definitions for defaultTask */
 osThreadId_t defaultTaskHandle;
 const osThreadAttr_t defaultTask_attributes = {
   .name = "defaultTask",
@@ -67,9 +64,14 @@ const osThreadAttr_t UsbTxThread_attributes = {
   .stack_size = 512 * 4,
   .priority = (osPriority_t) osPriorityLow
 };
+extern StreamBufferHandle_t usbRxStream;
+extern StreamBufferHandle_t usbTxStream;
+/* USER CODE END Variables */
+/* Definitions for defaultTask */
+
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
-extern StreamBufferHandle_t usbStream;
+
 /* USER CODE END FunctionPrototypes */
 
 void StartDefaultTask(void *argument);
@@ -103,22 +105,21 @@ void MX_FREERTOS_Init(void) {
   /* add queues, ... */
 	//usbQueue = xQueueCreate(128, sizeof(uint8_t));
 	//configASSERT(usbQueue != NULL);
-    usbStream = xStreamBufferCreate(
-        512,   // buffer size
-        1      // trigger level
-    );
+    usbTxStream = xStreamBufferCreate(512, 1);
+    usbRxStream = xStreamBufferCreate(512, 1);
+    configASSERT(usbTxStream != NULL);
+    configASSERT(usbRxStream != NULL);
   /* USER CODE END RTOS_QUEUES */
 
-  /* Create the thread(s) */
-  /* creation of defaultTask */
-  defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
-  /* Thread oluştur */
-  osThreadNew(UsbRxThread, NULL, &UsbRxThread_attributes);
-  osThreadNew(UsbTxThread, NULL, &UsbTxThread_attributes);
+    /* Create the thread(s) */
+    /* creation of defaultTask */
+    defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
 
-  /* USER CODE BEGIN RTOS_THREADS */
-  /* add threads, ... */
-  /* USER CODE END RTOS_THREADS */
+    /* USER CODE BEGIN RTOS_THREADS */
+    osThreadNew(UsbRxThread, NULL, &UsbRxThread_attributes);
+    osThreadNew(UsbTxThread, NULL, &UsbTxThread_attributes);
+    /* USER CODE END RTOS_THREADS */
+
 
   /* USER CODE BEGIN RTOS_EVENTS */
   /* add events, ... */
@@ -135,7 +136,7 @@ void MX_FREERTOS_Init(void) {
 /* USER CODE END Header_StartDefaultTask */
 void StartDefaultTask(void *argument)
 {
-	char msg[] = "Merhaba PC!\r\n";
+	//char msg[] = "Merhaba PC!\r\n";
 
   /* USER CODE BEGIN StartDefaultTask */
   /* Infinite loop */

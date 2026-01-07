@@ -88,13 +88,13 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-
-  /* USER CODE END 2 */
-
-  /* Init scheduler */
   MX_USB_DEVICE_Init();
   osKernelInitialize();  /* Call init function for freertos objects (in freertos.c) */
   MX_FREERTOS_Init();
+  /* USER CODE END 2 */
+
+  /* Init scheduler */
+
 
   /* Start scheduler */
   osKernelStart();

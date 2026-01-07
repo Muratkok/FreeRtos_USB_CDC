@@ -40,14 +40,14 @@
 
 /* USER CODE END PFP */
 
-/* USB Device Core handle declaration. */
-USBD_HandleTypeDef hUsbDeviceFS;
+
 
 /*
  * -- Insert your variables declaration here --
  */
 /* USER CODE BEGIN 0 */
-
+/* USB Device Core handle declaration. */
+USBD_HandleTypeDef hUsbDeviceFS;
 /* USER CODE END 0 */
 
 /*

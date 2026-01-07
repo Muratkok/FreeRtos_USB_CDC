@@ -35,7 +35,7 @@
 /* USER CODE BEGIN PV */
 /* Private variables ---------------------------------------------------------*/
 extern osMessageQueueId_t usbQueue;
-extern StreamBufferHandle_t usbStream;
+extern StreamBufferHandle_t usbRxStream;
 /* USER CODE END PV */
 
 /** @addtogroup STM32_USB_OTG_DEVICE_LIBRARY
@@ -269,10 +269,10 @@ static int8_t CDC_Receive_FS(uint8_t* Buf, uint32_t *Len)
 {
     BaseType_t xHigherPriorityTaskWoken = pdFALSE;
 
-    if (*Len > 0 && usbStream != NULL)
+    if (*Len > 0 && usbRxStream != NULL)
     {
         xStreamBufferSendFromISR(
-            usbStream,
+			usbRxStream,
             Buf,
             *Len,
             &xHigherPriorityTaskWoken
