@@ -28,7 +28,8 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include "stm32f4xx_hal.h"
-
+#include "stm32f4xx_hal_iwdg.h"
+#define IWDG_ENABLE
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 

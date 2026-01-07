@@ -1,2 +1,3 @@
-../Core/Src/threads.c:25:6:UsbRxThread	1048	static
-../Core/Src/threads.c:64:6:UsbTxThread	1040	static
+../Core/Src/threads.c:29:6:UsbRxThread	536	static
+../Core/Src/threads.c:77:6:UsbTxThread	528	static
+../Core/Src/threads.c:102:6:SupervisorThread	8	static

@@ -64,8 +64,17 @@ const osThreadAttr_t UsbTxThread_attributes = {
   .stack_size = 512 * 4,
   .priority = (osPriority_t) osPriorityLow
 };
+#ifdef IWDG_ENABLE
+const osThreadAttr_t Supervisor_attributes = {
+  .name = "Supervisor",
+  .stack_size = 512,
+  .priority = (osPriority_t) osPriorityLow
+};
+TaskHandle_t supervisorHandle;
+#endif
 extern StreamBufferHandle_t usbRxStream;
 extern StreamBufferHandle_t usbTxStream;
+
 /* USER CODE END Variables */
 /* Definitions for defaultTask */
 
@@ -111,15 +120,18 @@ void MX_FREERTOS_Init(void) {
     configASSERT(usbRxStream != NULL);
   /* USER CODE END RTOS_QUEUES */
 
-    /* Create the thread(s) */
-    /* creation of defaultTask */
-    defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
+  /* Create the thread(s) */
+  /* creation of defaultTask */
+  defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
 
-    /* USER CODE BEGIN RTOS_THREADS */
+  /* USER CODE BEGIN RTOS_THREADS */
     osThreadNew(UsbRxThread, NULL, &UsbRxThread_attributes);
     osThreadNew(UsbTxThread, NULL, &UsbTxThread_attributes);
-    /* USER CODE END RTOS_THREADS */
-
+#ifdef IWDG_ENABLE
+    supervisorHandle =  osThreadNew(SupervisorThread, NULL, &Supervisor_attributes);
+	configASSERT(supervisorHandle != NULL);
+#endif
+  /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
   /* add events, ... */
